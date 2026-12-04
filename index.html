@@ -133,7 +133,6 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.08;text-wrap:ba
       <span class="seal"><svg viewBox="0 0 34 44"><use href="#cross"/></svg></span>
     </div>
     <button class="enter" id="openBtn">Enter the Retreat</button>
-    <p class="hint">Tap to enter · sound on</p>
   </div>
 </div>
 <div id="flash" aria-hidden="true"></div>
@@ -416,7 +415,9 @@ input:invalid:not(:placeholder-shown){border-color:#d7262e}
 .msg a{color:var(--navy);font-weight:800}
 footer{text-align:center;padding:26px 16px 90px;font-size:13px;color:var(--soft)}
 footer p{margin:0 0 6px;font:700 14px Cinzel,serif;color:var(--navy)}
-footer a{color:var(--gold3);font-weight:700}
+footer a{color:#071c4d;font-weight:800;text-decoration-color:#d7262e}
+.campwa{display:inline-flex;align-items:center;gap:8px;margin-top:22px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #f1d58a;color:#fff;font:700 14px Montserrat,sans-serif;text-decoration:none}
+.campwa:hover{background:#ffffff14}
 .sample{font-size:12px;color:#8a90a0;margin-top:10px}
 #music{position:fixed;right:16px;bottom:16px;z-index:7;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:linear-gradient(180deg,#1446a0,#0b2a6b);display:none;place-items:center;box-shadow:0 0 0 2px var(--gold),0 10px 24px #0b2a6b66;cursor:pointer}
 #music.show{display:grid}
@@ -468,6 +469,7 @@ footer a{color:var(--gold3);font-weight:700}
           <div class="btns" style="margin-top:16px"><a class="btn" id="waCopy" target="_blank" rel="noopener">Also send on WhatsApp</a><button class="btn main" type="button" id="again">Register another person</button></div>
         </div>
       </form>
+            <p style="text-align:center;margin:0"><a class="campwa" id="campWa" target="_blank" rel="noopener">💬 Questions? Chat with the camp on WhatsApp</a></p>
     </div>
   </section>
   <footer>
@@ -548,6 +550,7 @@ $("h2venue").textContent = "Ubeji Camp Ground, Warri";
 $("minister").textContent = EVENT.minister;
 $("band").textContent = EVENT.band;
 $("credit").textContent = EVENT.credit; $("credit").href = EVENT.creditLink;
+$("campWa").href = "https://wa.me/" + EVENT.whatsapp;
 
 /* info cards */
 const ic = {
