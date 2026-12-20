@@ -357,17 +357,49 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.08;text-wrap:ba
     </div>
   </section>
 
-  <section class="sec rv" aria-labelledby="progH">
+<style>
+.gtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px;margin:0 auto 18px}
+.gtabs .tab{min-width:0;padding:8px 4px;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 auto 6px;max-width:760px;justify-content:safe center;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font:600 13px Montserrat,sans-serif;cursor:pointer;transition:.25s}
+.chip[aria-current=true]{background:var(--gold2);border-color:var(--gold);color:var(--navy2)}
+.chip:focus-visible,.pgb:focus-visible,.pg:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.book{position:relative;max-width:760px;margin:0 auto}
+.pages{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:16px;padding:6px 4px 18px;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:0;border:0;background:#fff;cursor:zoom-in;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px #0b2a6b26,0 0 0 1px var(--line);position:relative}
+.pg img{display:block;width:100%;height:auto;background:#f3f6fc;min-height:200px}
+.pg span{position:absolute;right:10px;bottom:10px;opacity:.92;padding:5px 12px;border-radius:999px;background:var(--navy);color:#fff;font:700 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.pgb{position:absolute;top:50%;z-index:2;width:46px;height:46px;margin-top:-32px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:22px;box-shadow:0 8px 20px #0b2a6b33;cursor:pointer}
+.pgb.p{left:-14px}.pgb.n{right:-14px}
+.pgb:disabled{opacity:.3;cursor:default}
+.pgc{text-align:center;margin:2px 0 0;font:600 13px Montserrat,sans-serif;color:var(--soft)}
+.soon{max-width:520px;margin:10px auto;padding:34px 24px;text-align:center;border:2px dashed var(--line);border-radius:10px;background:#fff}
+.soon b{display:block;font:700 20px Cinzel,serif;color:var(--navy)}
+.soon p{margin:8px 0 0;color:var(--soft)}
+#zoom{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;background:#071c4df2}
+#zoom.show{display:flex}
+#zoom .zbar{display:flex;align-items:center;gap:8px;padding:10px 12px;color:#fff;font:600 13px Montserrat,sans-serif}
+#zoom .zbar span{flex:1}
+#zoom .zbar button{min-width:46px;height:46px;border-radius:999px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;font:700 18px Montserrat,sans-serif;cursor:pointer;padding:0 12px}
+#zoom .zsc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+#zoom img{display:block;width:100%;max-width:none;margin:0 auto;background:#fff;transition:width .25s}
+@media (min-width:900px){#zoom img{width:min(100%,1100px)}}
+@media (max-width:600px){.pgb{display:none}.gtabs .tab{font-size:12.5px}}
+</style>
+  <section class="sec rv" id="programme" aria-labelledby="progH">
     <span class="dots tr" style="top:0;right:0;width:300px;height:240px"></span>
     <svg class="strokes" style="left:3%;bottom:12%;width:70px" aria-hidden="true"><use href="#lines"/></svg>
     <div class="inner">
-      <p class="eyebrow">Five days</p>
-      <h2 id="progH">Daily programme</h2>
-      <div class="tabs" id="tabs" role="tablist" aria-label="Retreat days"></div>
-      <ol class="day" id="day" role="tabpanel"></ol>
-      <p class="note">Programme times are a guide — final times will be announced at the camp.</p>
+      <p class="eyebrow">Fresh Focus on Jesus Our Redeemer</p>
+      <h2 id="progH">Retreat programme</h2>
+      <p class="lead" style="text-align:center;margin:0 auto 22px;max-width:44ch">Choose your group to see the timetable, the retreat songs and the Bible studies. Tap any page to zoom in.</p>
+      <div class="tabs gtabs" id="gtabs" role="tablist" aria-label="Programme groups"></div>
+      <div id="progBody"></div>
     </div>
   </section>
+  <div id="zoom" role="dialog" aria-modal="true" aria-label="Programme page"><div class="zbar"><span id="zTitle"></span><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button><button id="zX" aria-label="Close">✕</button></div><div class="zsc" id="zsc"><img id="zImg" alt=""></div></div>
 
   <section class="sec tint rv" aria-labelledby="packH">
     <svg class="dia" style="left:3%;top:10%;width:80px;animation-delay:-5s" aria-hidden="true"><use href="#diamonds"/></svg>
@@ -596,23 +628,48 @@ vs.addEventListener("keydown", e => { const i = Math.round(vs.scrollLeft / vs.cl
 vs.addEventListener("pointerdown", () => { vAuto = false; });
 setInterval(() => { if (!vAuto || document.hidden) return; const i = Math.round(vs.scrollLeft / vs.clientWidth); goV((i + 1) % dots.length); }, 6000);
 
-/* day tabs */
-const days = []; for (let d = new Date(start); d <= end; d = new Date(d.getTime() + 864e5)) days.push(new Date(d));
-function showDay(i) {
-  [...$("tabs").children].forEach((t, j) => t.setAttribute("aria-selected", i === j));
-  let items = EVENT.daily.slice();
-  if (i === 0) items = [["Morning", ...EVENT.first], ...items.slice(3)];
-  if (i === days.length - 1) items = [...items.slice(0, 2), ["11:00 AM", ...EVENT.last]];
-  $("day").innerHTML = items.map(([t, w, s], k) => `<li style="animation-delay:${k * .07}s"><time>${esc(t)}</time><div><b>${esc(w)}</b><small>${esc(s)}</small></div></li>`).join("");
+/* retreat programme booklets */
+const PROG = [
+  {id: "adult", name: "Adults", pdf: "programme/adult.pdf"},
+  {id: "youth", name: "Youths", pdf: "programme/youth.pdf"},
+  {id: "campus", name: "Campus", sub: "DLCF", pdf: "programme/campus.pdf"},
+  {id: "children", name: "Children", pdf: "programme/children.pdf",
+   pages: ["Timetable", "Welcome message", "Retreat songs", "Retreat songs", "Bible study 1", "Bible study 2", "Bible study 3", "Bible study 3"],
+   jumps: [["Timetable", 0], ["Welcome message", 1], ["Retreat songs", 2], ["Bible study 1", 4], ["Bible study 2", 5], ["Bible study 3", 6]]}
+];
+const PAGE_LIST = ["Timetable", "Life in the camp", "Retreat songs", "Retreat songs", "Bible study 1", "Bible study 2", "Bible study 3", "Bible study 3"];
+const JUMP_LIST = [["Timetable", 0], ["Life in the camp", 1], ["Retreat songs", 2], ["Bible study 1", 4], ["Bible study 2", 5], ["Bible study 3", 6]];
+let gi = 0, zw = 100;
+function showGroup(i) {
+  gi = i; const g = PROG[i], PAGES = g.pages || PAGE_LIST, JUMPS = g.jumps || JUMP_LIST;
+  [...$("gtabs").children].forEach((t, j) => t.setAttribute("aria-selected", i === j));
+  if (!g.pdf) { $("progBody").innerHTML = `<div class="soon"><b>${esc(g.title || g.name + " programme")}</b><p>Coming soon — check back shortly.</p></div>`; return; }
+  $("progBody").innerHTML = `<div class="chips" id="chips">${JUMPS.map(([t, n]) => `<button class="chip" data-n="${n}">${t}</button>`).join("")}</div>
+    <div class="book"><button class="pgb p" id="pgP" aria-label="Previous page">‹</button>
+    <div class="pages" id="pages" tabindex="0" aria-label="${esc(g.name)} programme pages">${PAGES.map((t, n) => `<button class="pg" data-n="${n}" aria-label="${t} — tap to zoom"><img src="programme/${g.id}-${n}.jpg" alt="${esc(g.name)} programme: ${t}" ${n ? 'loading="lazy"' : ""}><span>${t}</span></button>`).join("")}</div>
+    <button class="pgb n" id="pgN" aria-label="Next page">›</button></div>
+    <p class="pgc" id="pgc"></p>
+    <div class="btns" style="margin-top:18px"><a class="btn main" href="${g.pdf}" download>Download ${esc(g.name)} PDF</a></div>`;
+  const pg = $("pages"), cur = () => Math.round(pg.scrollLeft / (pg.clientWidth + 16));
+  const sync = () => { const c = cur(); $("pgc").textContent = `Page ${c + 1} of ${PAGES.length} · ${PAGES[c]}`; $("pgP").disabled = c === 0; $("pgN").disabled = c === PAGES.length - 1;
+    const jn = JUMPS.reduce((a, [, n], k) => n <= c ? k : a, 0); [...$("chips").children].forEach((b, k) => b.setAttribute("aria-current", k === jn)); };
+  const go = n => pg.scrollTo({left: n * (pg.clientWidth + 16)});
+  pg.addEventListener("scroll", sync, {passive: true}); sync();
+  $("pgP").addEventListener("click", () => go(cur() - 1)); $("pgN").addEventListener("click", () => go(cur() + 1));
+  pg.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(cur() + 1); if (e.key === "ArrowLeft") go(cur() - 1); });
+  $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) go(+b.dataset.n); });
+  pg.addEventListener("click", e => { const b = e.target.closest(".pg"); if (!b) return; const n = +b.dataset.n;
+    zw = n === 0 && innerWidth < 700 ? 260 : 100; $("zImg").style.width = zw + "%"; $("zImg").src = `programme/${g.id}-${n}.jpg`; $("zImg").alt = b.querySelector("img").alt;
+    $("zTitle").textContent = `${g.name} · ${PAGES[n]}`; $("zoom").classList.add("show"); document.body.style.overflow = "hidden"; $("zX").focus(); });
 }
-$("tabs").innerHTML = days.map((d, i) => `<button class="tab" role="tab" id="tab${i}">Day ${i + 1}<small>${d.toLocaleDateString("en-GB", {weekday: "short", day: "numeric", ...tz})}</small></button>`).join("");
-[...$("tabs").children].forEach((t, i) => t.addEventListener("click", () => showDay(i)));
-$("tabs").addEventListener("keydown", e => {
-  const cur = [...$("tabs").children].findIndex(t => t.getAttribute("aria-selected") === "true");
-  const n = e.key === "ArrowRight" ? cur + 1 : e.key === "ArrowLeft" ? cur - 1 : -1;
-  if (n >= 0 && n < days.length) { showDay(n); $("tab" + n).focus(); }
-});
-showDay(0);
+$("gtabs").innerHTML = PROG.map((g, i) => `<button class="tab" role="tab" id="gtab${i}">${esc(g.name)}${g.sub ? `<small>${esc(g.sub)}</small>` : ""}</button>`).join("");
+[...$("gtabs").children].forEach((t, i) => t.addEventListener("click", () => showGroup(i)));
+showGroup(0);
+const zClose = () => { $("zoom").classList.remove("show"); document.body.style.overflow = ""; };
+$("zX").addEventListener("click", zClose);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("zoom").classList.contains("show")) zClose(); });
+$("zIn").addEventListener("click", () => { zw = Math.min(zw + 60, 400); $("zImg").style.width = zw + "%"; });
+$("zOut").addEventListener("click", () => { zw = Math.max(zw - 60, 100); $("zImg").style.width = zw + "%"; });
 
 /* packing list */
 let packed = []; try { packed = JSON.parse(localStorage.getItem("retreat-pack") || "[]"); } catch (e) {}
