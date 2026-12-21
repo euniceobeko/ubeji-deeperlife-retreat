@@ -195,7 +195,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.08;text-wrap:ba
 .bigd.pop{animation:pop .6s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 .dtg{display:block;margin-top:6px;font:400 clamp(44px,12.5vw,76px)/.92 Anton,Impact,sans-serif;background:linear-gradient(90deg,#d7262e,#0b2a6b 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hms{display:flex;gap:8px;margin-top:14px}
+.hms{display:flex;gap:8px;margin-top:6px}
+.hlbl{display:flex;align-items:center;gap:7px;margin-top:14px;font:700 11px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d7262e}
+.hlbl.live::before{content:"";width:9px;height:9px;border-radius:50%;background:#d7262e;box-shadow:0 0 0 0 #d7262e88;animation:live 1.6s infinite}
+@keyframes live{70%{box-shadow:0 0 0 9px #d7262e00}}
 .hms div{min-width:52px;padding:6px 6px;border-radius:4px;background:var(--navy);color:#fff;text-align:center;box-shadow:0 6px 14px #0b2a6b33}
 .hms b{display:block;font:400 20px/1.1 Anton,Impact,sans-serif}
 .hms span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#f1d58a}
@@ -230,7 +233,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.08;text-wrap:ba
       <p class="eyebrow">The countdown</p>
       <h2 id="cdH">Get ready</h2>
       <div class="stage" id="stage" role="button" tabindex="0" aria-label="Countdown — tap to pull the curtain again">
-        <div class="cdl"><span class="bigd" id="bigd">0</span><span class="dtg" id="cdLabel">DAYS<br>TO GO</span><div class="hms" id="hms"></div><small id="cdDate"></small></div>
+        <div class="cdl"><span class="bigd" id="bigd">0</span><span class="dtg" id="cdLabel">DAYS<br>TO GO</span><div><small class="hlbl" id="hmsLbl"></small><div class="hms" id="hms"></div></div><small id="cdDate"></small></div>
         <div class="curtain"></div><span class="rope"></span><span id="confs"></span>
       </div>
       <p class="pull">Tap the curtain to pull it again</p>
@@ -360,11 +363,11 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.08;text-wrap:ba
 <style>
 .gtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px;margin:0 auto 18px}
 .gtabs .tab{min-width:0;padding:8px 4px;font-size:14px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 auto 6px;max-width:760px;justify-content:safe center;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font:600 13px Montserrat,sans-serif;cursor:pointer;transition:.25s}
-.chip[aria-current=true]{background:var(--gold2);border-color:var(--gold);color:var(--navy2)}
-.chip:focus-visible,.pgb:focus-visible,.pg:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 auto 6px;max-width:760px;justify-content:safe center;scrollbar-width:none}
+.pchips::-webkit-scrollbar{display:none}
+.pchip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font:600 13px Montserrat,sans-serif;cursor:pointer;transition:.25s}
+.pchip[aria-current=true]{background:var(--gold2);border-color:var(--gold);color:var(--navy2)}
+.pchip:focus-visible,.pgb:focus-visible,.pg:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .book{position:relative;max-width:760px;margin:0 auto}
 .pages{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:16px;padding:6px 4px 18px;scrollbar-width:none}
 .pages::-webkit-scrollbar{display:none}
@@ -446,6 +449,25 @@ input:invalid:not(:placeholder-shown){border-color:#d7262e}
 .msg{font-size:14px;color:var(--soft);margin:2px 0 0;text-align:center}
 .msg a{color:var(--navy);font-weight:800}
 footer{text-align:center;padding:26px 16px 90px;font-size:13px;color:var(--soft)}
+.copy{max-width:560px;margin:22px auto 0;padding:26px 22px 22px;border-radius:14px;background:linear-gradient(170deg,#0b2a6b,#071c4d);color:#cdd6ea;position:relative;box-shadow:0 20px 40px #0b2a6b33}
+.copy::before{content:"";position:absolute;inset:6px;border:1px solid #c9a24a66;border-radius:10px;pointer-events:none}
+.cshield{display:block;width:40px;margin:0 auto 10px}
+.copy .cr{margin:0;font:700 15px/1.5 Cinzel,serif;color:#f1d58a}
+.copy .cn{margin:10px auto 0;max-width:46ch;font:500 12.5px/1.6 Montserrat,sans-serif;color:#cdd6ea}
+.crule{display:block;width:90px;height:2px;margin:16px auto 12px;background:linear-gradient(90deg,transparent,#c9a24a,transparent)}
+.copy a.credit{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:999px;background:#ffffff12;border:1px solid #c9a24a88;color:#fff;font:700 13.5px Montserrat,sans-serif;text-decoration:none;transition:background .25s}
+.copy a.credit:hover{background:#ffffff22}
+.waic{width:24px;height:24px;flex:none}
+.bandcard{max-width:560px;margin:4px auto 0}
+.bandart{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 18px 40px #0b2a6b22}
+.bandart .rays{animation:spin 90s linear infinite}
+.bandart .bird{fill:none;stroke:#0b2a6b;stroke-width:1.8;stroke-linecap:round}
+.bandart .crossg{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #f1d58a);animation:glowc 3.5s ease-in-out infinite}
+@keyframes glowc{50%{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 26px #f1d58a)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bandtxt{margin:18px 0 0;display:grid;gap:4px}
+.bandtxt span{font:700 clamp(23px,6.2vw,34px)/1.15 Cinzel,serif;color:#0b2a6b;letter-spacing:.01em}
+.bandtxt b{font:900 clamp(30px,8.4vw,48px)/1 Cinzel,serif;background:linear-gradient(90deg,#a51d2a,#d7262e 35%,#c9a24a 70%,#a51d2a);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.02em}
 footer p{margin:0 0 6px;font:700 14px Cinzel,serif;color:var(--navy)}
 footer a{color:#071c4d;font-weight:800;text-decoration-color:#d7262e}
 .campwa{display:inline-flex;align-items:center;gap:8px;margin-top:22px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #f1d58a;color:#fff;font:700 14px Montserrat,sans-serif;text-decoration:none}
@@ -470,16 +492,17 @@ footer a{color:#071c4d;font-weight:800;text-decoration-color:#d7262e}
         <div id="fields">
         <label>Full name<input id="rName" name="name" required autocomplete="name" placeholder="e.g. Grace Okoro"></label>
         <label>Phone number<input id="rPhone" name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0803 123 4567" pattern="[0-9+ ]{10,16}"></label>
-        <fieldset class="chips"><legend>Are you a member of Deeper Life?</legend>
-          <label class="chip"><input type="radio" name="status" value="Member" required checked><span>Member</span></label>
-          <label class="chip"><input type="radio" name="status" value="Invitee"><span>Invitee / guest</span></label>
-        </fieldset>
-        <div class="mem" id="memFields">
-          <label>Your church (local assembly)<input id="rChurch" name="church" placeholder="e.g. Ubeji Church"></label>
-          <label>District church<input id="rDistrict" name="district" placeholder="e.g. Ekpan District"></label>
-          <label>Group district church<input id="rGroup" name="group" placeholder="e.g. Warri Group District"></label>
+        <label>Your church / denomination<select id="rDenom" name="denom" required><option value="" selected disabled>Choose your church</option></select></label>
+        <label id="otherField" hidden>Name of your church<input id="rOther" name="other" placeholder="Type the name of your church"></label>
+        <div class="mem" id="memFields" hidden>
+          <label>Local assembly<input id="rChurch" name="church" placeholder="Your local Deeper Life church"></label>
+          <label>District church<input id="rDistrict" name="district" placeholder="Your district"></label>
+          <label>Group district church<input id="rGroup" name="group" placeholder="Your group district"></label>
         </div>
-        <label class="inv" id="invField" hidden>Who invited you? (optional)<input id="rInviter" name="inviter" placeholder="Name of member or church"></label>
+        <div class="mem" id="invField" hidden>
+          <label>Branch / location (optional)<input id="rBranch" name="branch" placeholder="e.g. the area or city of your church"></label>
+          <label>Who invited you? (optional)<input id="rInviter" name="inviter" placeholder="Name of the person who invited you"></label>
+        </div>
         <fieldset class="chips"><legend>Category</legend>
           <label class="chip"><input type="radio" name="category" value="Adult (30 and above)" required><span>Adult<small>30 &amp; above</small></span></label>
           <label class="chip"><input type="radio" name="category" value="Young adult / YPF"><span>Young adult<small>YPF</small></span></label>
@@ -487,6 +510,7 @@ footer a{color:#071c4d;font-weight:800;text-decoration-color:#d7262e}
           <label class="chip"><input type="radio" name="category" value="Youth (13-20)"><span>Youth<small>13 – 20</small></span></label>
           <label class="chip"><input type="radio" name="category" value="Children (2-13)"><span>Children<small>2 – 13</small></span></label>
         </fieldset>
+        <fieldset class="chips" id="dayChips"><legend>Which day(s) will you attend?</legend></fieldset>
         <div class="row">
           <label>Stay<select id="rStay" name="stay"><option>Camp accommodation</option><option>Coming daily</option></select></label>
           <label>People<input id="rNum" name="people" type="number" min="1" max="30" value="1"></label>
@@ -501,12 +525,42 @@ footer a{color:#071c4d;font-weight:800;text-decoration-color:#d7262e}
           <div class="btns" style="margin-top:16px"><a class="btn" id="waCopy" target="_blank" rel="noopener">Also send on WhatsApp</a><button class="btn main" type="button" id="again">Register another person</button></div>
         </div>
       </form>
-            <p style="text-align:center;margin:0"><a class="campwa" id="campWa" target="_blank" rel="noopener">💬 Questions? Chat with the camp on WhatsApp</a></p>
+            <p style="text-align:center;margin:0"><a class="campwa" id="campWa" target="_blank" rel="noopener"><svg class="waic" viewBox="0 0 32 32" aria-hidden="true"><path fill="#25d366" d="M16 2.6A13.3 13.3 0 0 0 4.6 22.8L2.8 29.2l6.6-1.7A13.3 13.3 0 1 0 16 2.6z"/><path fill="#fff" d="M23.1 19.4c-.4-.2-2.3-1.1-2.6-1.2-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1a10.4 10.4 0 0 1-5.2-4.5c-.4-.7.4-.6 1.1-2 .1-.2.1-.5 0-.7l-1.2-2.8c-.3-.7-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.8 4.2 6.7 5.9 2.5 1 3.4 1.1 4.7.9.8-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.7-.4z"/></svg>Chat with us on WhatsApp</a></p>
     </div>
   </section>
   <footer>
-    <p id="band"></p>
-    <a id="credit" target="_blank" rel="noopener"></a>
+    <div class="bandcard rv">
+      <svg class="bandart" viewBox="0 0 560 230" role="img" aria-label="Two friends walking together up a path towards a glowing cross at sunrise">
+        <defs>
+          <linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f6e3ad"/></linearGradient>
+          <radialGradient id="bSun"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#f1d58a"/><stop offset="1" stop-color="#f1d58a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="bHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16408f"/><stop offset="1" stop-color="#071c4d"/></linearGradient>
+          <clipPath id="bClip"><rect width="560" height="230" rx="16"/></clipPath>
+        </defs>
+        <g clip-path="url(#bClip)">
+          <rect width="560" height="230" fill="url(#bSky)"/>
+          <g class="rays" style="transform-origin:280px 112px"><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(0 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(15 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(30 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(45 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(60 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(75 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(90 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(105 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(120 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(135 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(150 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(165 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(180 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(195 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(210 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(225 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(240 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(255 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(270 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(285 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(300 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(315 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(330 280 112)"/><rect x="279" y="-20" width="2" height="132" fill="#e9c46a" opacity=".45" transform="rotate(345 280 112)"/></g>
+          <circle cx="280" cy="112" r="78" fill="url(#bSun)"/>
+          <path d="M60 52q6-6 12 0q6-6 12 0" class="bird"/><path d="M430 40q5-5 10 0q5-5 10 0" class="bird"/><path d="M470 66q4-4 8 0q4-4 8 0" class="bird"/>
+          <path d="M0 230C120 150 210 132 280 132S440 150 560 230Z" fill="url(#bHill)"/>
+          <path d="M186 230C220 206 258 194 270 176S281 146 280 136L286 136C292 150 297 170 289 190S270 214 282 230Z" fill="#f6e3ad"/>
+          <g class="crossg"><rect x="276" y="62" width="8" height="74" rx="2" fill="#fff"/><rect x="262" y="80" width="36" height="8" rx="2" fill="#fff"/></g>
+          <g fill="#071c4d" stroke="#fff6d6" stroke-width=".8" transform="translate(-112 -94) scale(1.5)">
+            <circle cx="249" cy="179" r="5.2"/><path d="M244 186h10l2 18h-4l-1 14h-3l-1-14h-2l-1 14h-3l-1-14h-4z"/>
+            <circle cx="265" cy="171" r="4.6"/><path d="M260.5 177.5h9l1.6 16h-3.4l-1 12h-2.6l-.8-12h-1.6l-.8 12h-2.6l-1-12h-3.4z"/>
+            <path d="M254 192l7-8" stroke="#071c4d" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+      <p class="bandtxt"><span>Come with a seeking heart</span><b>Bring a friend</b></p>
+    </div>
+    <div class="copy">
+      <svg class="cshield" viewBox="0 0 48 56" aria-hidden="true"><path d="M24 2l20 7v16c0 14-9 24-20 29C13 49 4 39 4 25V9z" fill="#0b2a6b" stroke="#c9a24a" stroke-width="2.5"/><path d="M24 14v26M16 22h16" stroke="#f1d58a" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <p class="cr"><span id="crYear"></span> <span id="crOwner"></span><br>All rights reserved.</p>
+      <p class="cn">The design, artwork, photographs and text of this website are protected by copyright. Copying, reproducing or reusing any part of it — in whole or in part — without written permission is not allowed.</p>
+      <span class="crule"></span>
+      <a class="credit" id="creditA" target="_blank" rel="noopener"><svg class="waic" viewBox="0 0 32 32" aria-hidden="true"><path fill="#25d366" d="M16 2.6A13.3 13.3 0 0 0 4.6 22.8L2.8 29.2l6.6-1.7A13.3 13.3 0 1 0 16 2.6z"/><path fill="#fff" d="M23.1 19.4c-.4-.2-2.3-1.1-2.6-1.2-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1a10.4 10.4 0 0 1-5.2-4.5c-.4-.7.4-.6 1.1-2 .1-.2.1-.5 0-.7l-1.2-2.8c-.3-.7-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.8 4.2 6.7 5.9 2.5 1 3.4 1.1 4.7.9.8-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.7-.4z"/></svg><span id="credit"></span></a>
+    </div>
   </footer>
 </main>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Official flyer"><button id="lbClose" aria-label="Close">×</button><span class="fimg lbimg" id="lbImg" role="img" aria-label="Official flyer"></span></div>
@@ -516,7 +570,7 @@ footer a{color:#071c4d;font-weight:800;text-decoration-color:#d7262e}
 {
 /* ====== EDIT THIS PART FOR EACH CLIENT ====== */
 const EVENT = {
-  start: "2026-12-24T09:00:00+01:00",
+  start: "2026-12-24T18:30:00+01:00",   // Day 1 starts 6:30 PM on the dot
   end:   "2026-12-28T13:00:00+01:00",
   minister: "Pastor (Dr.) W. F. Kumuyi",
   venue: "Deeper Life Camp Ground, Ubeji",
@@ -533,6 +587,7 @@ const EVENT = {
   music: "music.mp3",                      // "" = built-in upbeat gospel groove; or put "song.mp3" next to index.html
   band: "Come with a seeking heart · Bring a friend",
   credit: "Designed by Eunice Obeko",
+  copyright: "Deeper Life Bible Church, Ubeji Group.",
   creditLink: "https://wa.me/2348148105027",
   verses: [
     ["Looking unto Jesus the author and finisher of our faith.", "HEBREWS 12:2 (KJV)"],
@@ -580,8 +635,8 @@ const dRange = start.toLocaleDateString("en-GB", {day: "numeric", ...tz}) + "–
 $("h2dates").textContent = dRange;
 $("h2venue").textContent = "Ubeji Camp Ground, Warri";
 $("minister").textContent = EVENT.minister;
-$("band").textContent = EVENT.band;
-$("credit").textContent = EVENT.credit; $("credit").href = EVENT.creditLink;
+$("credit").textContent = EVENT.credit; $("creditA").href = EVENT.creditLink;
+$("crYear").textContent = "© " + new Date().getFullYear(); $("crOwner").textContent = EVENT.copyright;
 $("campWa").href = "https://wa.me/" + EVENT.whatsapp;
 
 /* info cards */
@@ -644,7 +699,7 @@ function showGroup(i) {
   gi = i; const g = PROG[i], PAGES = g.pages || PAGE_LIST, JUMPS = g.jumps || JUMP_LIST;
   [...$("gtabs").children].forEach((t, j) => t.setAttribute("aria-selected", i === j));
   if (!g.pdf) { $("progBody").innerHTML = `<div class="soon"><b>${esc(g.title || g.name + " programme")}</b><p>Coming soon — check back shortly.</p></div>`; return; }
-  $("progBody").innerHTML = `<div class="chips" id="chips">${JUMPS.map(([t, n]) => `<button class="chip" data-n="${n}">${t}</button>`).join("")}</div>
+  $("progBody").innerHTML = `<div class="pchips" id="chips">${JUMPS.map(([t, n]) => `<button class="pchip" data-n="${n}">${t}</button>`).join("")}</div>
     <div class="book"><button class="pgb p" id="pgP" aria-label="Previous page">‹</button>
     <div class="pages" id="pages" tabindex="0" aria-label="${esc(g.name)} programme pages">${PAGES.map((t, n) => `<button class="pg" data-n="${n}" aria-label="${t} — tap to zoom"><img src="programme/${g.id}-${n}.jpg" alt="${esc(g.name)} programme: ${t}" ${n ? 'loading="lazy"' : ""}><span>${t}</span></button>`).join("")}</div>
     <button class="pgb n" id="pgN" aria-label="Next page">›</button></div>
@@ -657,7 +712,7 @@ function showGroup(i) {
   pg.addEventListener("scroll", sync, {passive: true}); sync();
   $("pgP").addEventListener("click", () => go(cur() - 1)); $("pgN").addEventListener("click", () => go(cur() + 1));
   pg.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(cur() + 1); if (e.key === "ArrowLeft") go(cur() - 1); });
-  $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) go(+b.dataset.n); });
+  $("chips").addEventListener("click", e => { const b = e.target.closest(".pchip"); if (b) go(+b.dataset.n); });
   pg.addEventListener("click", e => { const b = e.target.closest(".pg"); if (!b) return; const n = +b.dataset.n;
     zw = n === 0 && innerWidth < 700 ? 260 : 100; $("zImg").style.width = zw + "%"; $("zImg").src = `programme/${g.id}-${n}.jpg`; $("zImg").alt = b.querySelector("img").alt;
     $("zTitle").textContent = `${g.name} · ${PAGES[n]}`; $("zoom").classList.add("show"); document.body.style.overflow = "hidden"; $("zX").focus(); });
@@ -691,13 +746,32 @@ const pullOpen = () => { stg.classList.remove("open", "burst"); void stg.offsetW
 new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { pullOpen(); ob.disconnect(); } }), {threshold: .5}).observe(stg);
 stg.addEventListener("click", pullOpen);
 stg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pullOpen(); } });
+/* before the retreat: days to go · during: which day it is and when the next day begins · after: thanksgiving */
+const mid0 = new Date(EVENT.start.slice(0, 10) + "T00:00:00+01:00");          // midnight (Lagos) of Day 1
+const NDAYS = Math.round((new Date(EVENT.end.slice(0, 10) + "T00:00:00+01:00") - mid0) / 864e5) + 1;
+const dayDate = k => new Date(mid0.getTime() + (k - 1) * 864e5).toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long", ...tz});
+const setBig = t => { if ($("bigd").textContent != t) { $("bigd").textContent = t; $("bigd").classList.remove("pop"); void $("bigd").offsetWidth; $("bigd").classList.add("pop"); } };
+const setHms = ms => [Math.floor(ms / 36e5), Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60].forEach((n, i) => { hmsB[i].textContent = String(n).padStart(2, "0"); });
 function tick() {
-  const ms = start - new Date();
-  if (ms <= 0) { $("bigd").textContent = new Date() < end ? "NOW" : "✝"; $("cdLabel").innerHTML = new Date() < end ? "RETREAT<br>IN PROGRESS" : "TO GOD BE<br>THE GLORY"; $("hms").remove(); return clearInterval(clock); }
-  const d = Math.floor(ms / 864e5);
-  if ($("bigd").textContent != d) { $("bigd").textContent = d; $("bigd").classList.remove("pop"); void $("bigd").offsetWidth; $("bigd").classList.add("pop"); }
-  $("cdLabel").innerHTML = (d === 1 ? "DAY" : "DAYS") + "<br>TO GO";
-  [Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60].forEach((n, i) => { hmsB[i].textContent = String(n).padStart(2, "0"); });
+  const now = new Date();
+  if (now < start) {
+    const ms = start - now, d = Math.floor(ms / 864e5);
+    setBig(d); $("cdLabel").innerHTML = (d === 1 ? "DAY" : "DAYS") + "<br>TO GO";
+    $("hmsLbl").textContent = "Starts " + start.toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "short", ...tz}) + " · " + start.toLocaleTimeString("en-GB", {hour: "numeric", minute: "2-digit", hour12: true, ...tz});
+    $("hmsLbl").classList.remove("live");
+    setHms(ms % 864e5); return;
+  }
+  if (now < end) {
+    const k = Math.min(NDAYS, Math.max(1, Math.floor((now - mid0) / 864e5) + 1));
+    setBig(k); $("cdLabel").innerHTML = "DAY " + k + "<br>OF " + NDAYS;
+    $("hmsLbl").classList.add("live");
+    const next = k < NDAYS ? new Date(mid0.getTime() + k * 864e5) : end;
+    $("hmsLbl").textContent = k < NDAYS ? "Live now · Day " + (k + 1) + " begins in" : "Live now · final day · closing in";
+    $("cdDate").textContent = "Day " + k + " · " + dayDate(k) + " · Ubeji";
+    setHms(next - now); return;
+  }
+  setBig("✝"); $("cdLabel").innerHTML = "TO GOD BE<br>THE GLORY"; $("hmsLbl").textContent = "Thank you for coming"; $("hmsLbl").classList.remove("live");
+  $("hms").hidden = true; clearInterval(clock);
 }
 const clock = setInterval(tick, 1000); tick();
 
@@ -763,19 +837,37 @@ $("openBtn").addEventListener("click", () => {
   startMusic(); $("music").classList.add("show", "on");
 });
 
-$("reg").addEventListener("change", e => {
-  if (e.target.name !== "status") return;
-  const member = e.target.value === "Member";
-  $("memFields").hidden = !member; $("invField").hidden = member;
-});
+const DLBC = "Deeper Life Bible Church";
+const DENOMS = [DLBC, "Redeemed Christian Church of God (RCCG)", "Living Faith Church (Winners)", "Christ Apostolic Church (CAC)", "Mountain of Fire and Miracles (MFM)",
+  "Assemblies of God", "Catholic Church", "Anglican Church", "Methodist Church", "Baptist Church", "Christ Embassy", "Dunamis International Gospel Centre", "Salvation Ministries", "Other church", "I don't attend a church yet"];
+$("rDenom").insertAdjacentHTML("beforeend", DENOMS.map(d => `<option>${esc(d)}</option>`).join(""));
+/* day choice */
+const dayN = Math.round((new Date(EVENT.end.slice(0, 10) + "T00:00:00+01:00") - new Date(EVENT.start.slice(0, 10) + "T00:00:00+01:00")) / 864e5) + 1;
+const dLbl = k => new Date(new Date(EVENT.start.slice(0, 10) + "T00:00:00+01:00").getTime() + (k - 1) * 864e5).toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", ...tz});
+$("dayChips").insertAdjacentHTML("beforeend", `<label class="chip"><input type="checkbox" id="allDays"><span>All days<small>Day 1 – ${dayN}</small></span></label>` +
+  Array.from({length: dayN}, (_, i) => `<label class="chip"><input type="checkbox" name="days" value="Day ${i + 1}"><span>Day ${i + 1}<small>${dLbl(i + 1)}</small></span></label>`).join(""));
+const dayBoxes = () => [...document.querySelectorAll('input[name="days"]')];
+$("allDays").addEventListener("change", e => dayBoxes().forEach(b => b.checked = e.target.checked));
+$("dayChips").addEventListener("change", e => { if (e.target.name === "days") $("allDays").checked = dayBoxes().every(b => b.checked); });
+const showDenom = () => { const d = $("rDenom").value; $("memFields").hidden = d !== DLBC; $("invField").hidden = !d || d === DLBC; $("otherField").hidden = d !== "Other church"; };
+$("rDenom").addEventListener("change", showDenom);
 $("reg").addEventListener("submit", async e => {
   e.preventDefault();
   const f = $("reg"), v = n => (f.elements[n] && f.elements[n].value || "").trim();
-  const data = {name: v("name"), phone: v("phone"), status: v("status"), church: v("church"), district: v("district"), group: v("group"),
-    inviter: v("inviter"), category: v("category"), stay: v("stay"), people: v("people")};
-  if (data.status === "Member" && !data.church) { $("rChurch").focus(); $("rMsg").textContent = "Please enter your church."; return; }
-  const lines = [`December Retreat 2026 registration — ${EVENT.venue}`, `Name: ${data.name}`, `Phone: ${data.phone}`, `Status: ${data.status}`,
-    data.status === "Member" ? `Church: ${data.church}\nDistrict: ${data.district}\nGroup district: ${data.group}` : `Invited by: ${data.inviter || "-"}`,
+  const denom = v("denom"), member = denom === DLBC;
+  if (!denom) { $("rDenom").focus(); $("rMsg").textContent = "Please choose your church."; return; }
+  if (member && !v("church")) { $("rChurch").focus(); $("rMsg").textContent = "Please enter your local assembly."; return; }
+  if (denom === "Other church" && !v("other")) { $("rOther").focus(); $("rMsg").textContent = "Please type the name of your church."; return; }
+  const picked = dayBoxes().filter(b => b.checked).map(b => b.value);
+  if (!picked.length) { dayBoxes()[0].focus(); $("rMsg").textContent = "Please choose the day(s) you will attend."; return; }
+  const daysTxt = picked.length === dayN ? `All days (Day 1–${dayN})` : picked.join(", ");
+  const cName = denom === "Other church" ? v("other") : denom;
+  const data = {name: v("name"), phone: v("phone"), status: member ? "Member" : "Invitee",
+    church: member ? `${DLBC} — ${v("church")}` : cName + (v("branch") ? ` — ${v("branch")}` : ""),
+    district: member ? v("district") : "", group: member ? v("group") : "",
+    inviter: member ? "" : v("inviter"), category: v("category"), stay: `${v("stay")} · ${daysTxt}`, people: v("people")};
+  const lines = [`December Retreat 2026 registration — ${EVENT.venue}`, `Name: ${data.name}`, `Phone: ${data.phone}`, `Church: ${data.church}`,
+    member ? `District: ${data.district}\nGroup district: ${data.group}` : `Invited by: ${data.inviter || "-"}`,
     `Category: ${data.category}`, `${data.stay}`, `Number of people: ${data.people}`];
   const wa = "https://wa.me/" + EVENT.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
   const btn = $("sendBtn"); btn.disabled = true; btn.textContent = "Saving…";
@@ -789,7 +881,7 @@ $("reg").addEventListener("submit", async e => {
   $("doneTxt").textContent = `Thank you, ${data.name.split(" ")[0]}. We look forward to seeing you at ${EVENT.venue}. God bless you.`;
   $("waCopy").href = wa;
 });
-$("again").addEventListener("click", () => { $("reg").reset(); $("memFields").hidden = false; $("invField").hidden = true; $("done").hidden = true; $("fields").hidden = false; $("rName").focus(); });
+$("again").addEventListener("click", () => { $("reg").reset(); showDenom(); $("done").hidden = true; $("fields").hidden = false; $("rName").focus(); });
 }
 </script>
 </body>
