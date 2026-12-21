@@ -492,6 +492,7 @@ footer a{color:#071c4d;font-weight:800;text-decoration-color:#d7262e}
         <div id="fields">
         <label>Full name<input id="rName" name="name" required autocomplete="name" placeholder="e.g. Grace Okoro"></label>
         <label>Phone number<input id="rPhone" name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0803 123 4567" pattern="[0-9+ ]{10,16}"></label>
+        <label>Home address<input id="rAddr" name="address" required autocomplete="street-address" placeholder="House number, street, area and town"></label>
         <label>Your church / denomination<select id="rDenom" name="denom" required><option value="" selected disabled>Choose your church</option></select></label>
         <label id="otherField" hidden>Name of your church<input id="rOther" name="other" placeholder="Type the name of your church"></label>
         <div class="mem" id="memFields" hidden>
@@ -582,7 +583,7 @@ const EVENT = {
     ["photos/choir.jpg", "The choir & orchestra"],
     ["photos/congregation.jpg", "Hearing the Word"]
   ],
-  whatsapp: "2348023736966",      // camp registration desk, no +
+  whatsapp: "2348150730069",      // camp registration desk, no +
   sheetURL: "https://script.google.com/macros/s/AKfycbztKvtGA9tOeP4qis7madmUfzof4i1dG-EmdkYsoUQFghmH53PRwEUzR9085Af5hyQS/exec",                   // paste your Google Apps Script web-app URL here to save every registration to a Google Sheet
   music: "music.mp3",                      // "" = built-in upbeat gospel groove; or put "song.mp3" next to index.html
   band: "Come with a seeking heart · Bring a friend",
@@ -839,7 +840,7 @@ $("openBtn").addEventListener("click", () => {
 
 const DLBC = "Deeper Life Bible Church";
 const DENOMS = [DLBC, "Redeemed Christian Church of God (RCCG)", "Living Faith Church (Winners)", "Christ Apostolic Church (CAC)", "Mountain of Fire and Miracles (MFM)",
-  "Assemblies of God", "Catholic Church", "Anglican Church", "Methodist Church", "Baptist Church", "Christ Embassy", "Dunamis International Gospel Centre", "Salvation Ministries", "Other church", "I don't attend a church yet"];
+  "Assemblies of God", "Catholic Church", "Anglican Church", "Methodist Church", "Baptist Church", "Christ Embassy", "Dunamis International Gospel Centre", "Salvation Ministries", "Other churches", "I don't attend a church yet"];
 $("rDenom").insertAdjacentHTML("beforeend", DENOMS.map(d => `<option>${esc(d)}</option>`).join(""));
 /* day choice */
 const dayN = Math.round((new Date(EVENT.end.slice(0, 10) + "T00:00:00+01:00") - new Date(EVENT.start.slice(0, 10) + "T00:00:00+01:00")) / 864e5) + 1;
@@ -849,7 +850,7 @@ $("dayChips").insertAdjacentHTML("beforeend", `<label class="chip"><input type="
 const dayBoxes = () => [...document.querySelectorAll('input[name="days"]')];
 $("allDays").addEventListener("change", e => dayBoxes().forEach(b => b.checked = e.target.checked));
 $("dayChips").addEventListener("change", e => { if (e.target.name === "days") $("allDays").checked = dayBoxes().every(b => b.checked); });
-const showDenom = () => { const d = $("rDenom").value; $("memFields").hidden = d !== DLBC; $("invField").hidden = !d || d === DLBC; $("otherField").hidden = d !== "Other church"; };
+const showDenom = () => { const d = $("rDenom").value; $("memFields").hidden = d !== DLBC; $("invField").hidden = !d || d === DLBC; $("otherField").hidden = d !== "Other churches"; };
 $("rDenom").addEventListener("change", showDenom);
 $("reg").addEventListener("submit", async e => {
   e.preventDefault();
@@ -857,16 +858,16 @@ $("reg").addEventListener("submit", async e => {
   const denom = v("denom"), member = denom === DLBC;
   if (!denom) { $("rDenom").focus(); $("rMsg").textContent = "Please choose your church."; return; }
   if (member && !v("church")) { $("rChurch").focus(); $("rMsg").textContent = "Please enter your local assembly."; return; }
-  if (denom === "Other church" && !v("other")) { $("rOther").focus(); $("rMsg").textContent = "Please type the name of your church."; return; }
+  if (denom === "Other churches" && !v("other")) { $("rOther").focus(); $("rMsg").textContent = "Please type the name of your church."; return; }
   const picked = dayBoxes().filter(b => b.checked).map(b => b.value);
   if (!picked.length) { dayBoxes()[0].focus(); $("rMsg").textContent = "Please choose the day(s) you will attend."; return; }
   const daysTxt = picked.length === dayN ? `All days (Day 1–${dayN})` : picked.join(", ");
-  const cName = denom === "Other church" ? v("other") : denom;
+  const cName = denom === "Other churches" ? v("other") : denom;
   const data = {name: v("name"), phone: v("phone"), status: member ? "Member" : "Invitee",
     church: member ? `${DLBC} — ${v("church")}` : cName + (v("branch") ? ` — ${v("branch")}` : ""),
     district: member ? v("district") : "", group: member ? v("group") : "",
-    inviter: member ? "" : v("inviter"), category: v("category"), stay: `${v("stay")} · ${daysTxt}`, people: v("people")};
-  const lines = [`December Retreat 2026 registration — ${EVENT.venue}`, `Name: ${data.name}`, `Phone: ${data.phone}`, `Church: ${data.church}`,
+    inviter: member ? "" : v("inviter"), address: v("address"), category: v("category"), stay: `${v("stay")} · ${daysTxt}`, people: v("people")};
+  const lines = [`December Retreat 2026 registration — ${EVENT.venue}`, `Name: ${data.name}`, `Phone: ${data.phone}`, `Address: ${data.address}`, `Church: ${data.church}`,
     member ? `District: ${data.district}\nGroup district: ${data.group}` : `Invited by: ${data.inviter || "-"}`,
     `Category: ${data.category}`, `${data.stay}`, `Number of people: ${data.people}`];
   const wa = "https://wa.me/" + EVENT.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
