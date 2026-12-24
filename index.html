@@ -670,7 +670,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const start = new Date(EVENT.start), end = new Date(EVENT.end);
 const tz = {timeZone: "Africa/Lagos"};
 
-const guest = decodeURIComponent(location.hash.slice(1)).replace(/[-_]/g, " ").trim();
+const guest = ["home", "register", "programme", "countdown", "gallery", "pack"].includes(location.hash.slice(1).toLowerCase()) ? "" : decodeURIComponent(location.hash.slice(1)).replace(/[-_]/g, " ").trim();
 if (guest) { $("toLine").textContent = "Dear " + guest + ", you are invited"; $("dear").textContent = "Dear " + guest + ","; }
 /* size the envelope so the cover always fits between the two waves */
 function fitCover() {
