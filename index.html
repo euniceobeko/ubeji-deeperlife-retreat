@@ -236,7 +236,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.08;text-wrap:ba
           <label>Group district (Deeper Life)<select id="rGroup" name="group"><option value="" selected disabled>Choose your group district</option></select></label>
           <label id="gOtherF" hidden>Name of your group district<input id="rGroupO" name="groupOther" placeholder="Type your group district"></label>
           <label>District (Deeper Life)<select id="rDistrict" name="district" disabled><option value="" selected disabled>Choose your group district first</option></select></label>
-          <label id="dOtherF" hidden>Name of your district<input id="rDistrictO" name="districtOther" placeholder="Type your district"></label>
+          <label id="dOtherF" hidden>Type your district / campus<input id="rDistrictO" name="districtOther" placeholder="e.g. FUPRE Effurun, or your district"></label>
           <label id="rChurchF" hidden>Local assembly<input id="rChurch" name="church" placeholder="Your local Deeper Life church"></label>
         </div>
         <div class="mem" id="invField" hidden>
@@ -244,6 +244,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.08;text-wrap:ba
           <label>Who invited you? (optional)<input id="rInviter" name="inviter" placeholder="Name of the person who invited you"></label>
         </div>
         <label>Retreat camp<select id="rCamp" name="camp" required><option value="" selected disabled>Choose your retreat camp</option><option>Adult Camp</option><option>Campus Camp</option><option>Youth Camp</option><option>Children's Camp</option></select></label>
+        <div class="mem" id="campusF" hidden>
+          <label>Department<input id="rDept" name="dept" placeholder="e.g. Microbiology"></label>
+          <label>Level<select id="rLevel" name="level"><option value="" selected disabled>Choose your level</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option><option>600 Level</option><option>ND 1</option><option>ND 2</option><option>HND 1</option><option>HND 2</option><option>Postgraduate</option><option>Other</option></select></label>
+        </div>
         <div class="row">
           <label>Stay<select id="rStay" name="stay"><option>Camp accommodation</option><option>Coming daily</option></select></label>
           <label>People<input id="rNum" name="people" type="number" min="1" max="30" value="1"></label>
@@ -923,12 +927,15 @@ const fillDistricts = () => {
   $("gOtherF").hidden = !other;
   if (!g) { d.disabled = true; return; }
   d.disabled = false;
-  d.innerHTML = `<option value="" selected disabled>Choose your district</option>` + (GROUPS[g] || []).map(x => `<option>${esc(x)}</option>`).join("") + `<option>${NOTLISTED}</option>`;
+  d.innerHTML = `<option value="" selected disabled>Choose your district / campus</option>` + (GROUPS[g] || []).map(x => `<option>${esc(x)}</option>`).join("") + `<option value="${NOTLISTED}">My district / campus is not listed</option>`;
   if (other) d.value = NOTLISTED;
   $("dOtherF").hidden = d.value !== NOTLISTED;
 };
 $("rGroup").addEventListener("change", fillDistricts);
 $("rDistrict").addEventListener("change", () => { $("dOtherF").hidden = $("rDistrict").value !== NOTLISTED; });
+const showCampus = () => { $("campusF").hidden = !($("rCamp").value === "Campus Camp" || $("rGroup").value === "DLCF"); };
+$("rCamp").addEventListener("change", showCampus);
+$("rGroup").addEventListener("change", showCampus);
 const showDenom = () => { const d = $("rDenom").value; $("rChurchF").hidden = d !== DLBC; $("invField").hidden = !d || d === DLBC; $("otherField").hidden = d !== "Other churches"; };
 $("rDenom").addEventListener("change", showDenom);
 $("reg").addEventListener("submit", async e => {
@@ -945,10 +952,11 @@ $("reg").addEventListener("submit", async e => {
   const data = {name: v("name"), gender: v("gender"), age: v("age"), phone: v("phone"), address: v("address"), status: member ? "Member" : "Invitee",
     church: member ? `${DLBC} — ${v("church")}` : cName + (v("branch") ? ` — ${v("branch")}` : ""),
     district: dst, group: grp,
-    inviter: member ? "" : v("inviter"), camp: v("camp"), stay: v("stay"), people: v("people")};
+    inviter: member ? "" : v("inviter"), camp: v("camp"), stay: v("stay"), people: v("people"),
+    dept: $("campusF").hidden ? "" : v("dept"), level: $("campusF").hidden ? "" : v("level")};
   const lines = [`December Retreat 2026 registration — ${EVENT.venue}`, `Name: ${data.name}`, `Gender: ${data.gender}`, `Age bracket: ${data.age}`, `Phone: ${data.phone}`, `Address: ${data.address}`, `Church: ${data.church}`,
     `Group district: ${data.group || "-"}\nDistrict: ${data.district || "-"}`, member ? "" : `Invited by: ${data.inviter || "-"}`,
-    `Retreat camp: ${data.camp}`, `Stay: ${data.stay}`, `Number of people: ${data.people}`];
+    `Retreat camp: ${data.camp}`, data.dept || data.level ? `Department: ${data.dept || "-"}\nLevel: ${data.level || "-"}` : "", `Stay: ${data.stay}`, `Number of people: ${data.people}`];
   const wa = "https://wa.me/" + EVENT.whatsapp + "?text=" + encodeURIComponent(lines.filter(Boolean).join("\n"));
   const btn = $("sendBtn"); btn.disabled = true; btn.textContent = "Saving…";
   let saved = false;
@@ -961,7 +969,7 @@ $("reg").addEventListener("submit", async e => {
   $("doneTxt").textContent = `Thank you, ${data.name.split(" ")[0]}. We look forward to seeing you at ${EVENT.venue}. God bless you.`;
   $("waCopy").href = wa;
 });
-$("again").addEventListener("click", () => { $("reg").reset(); showDenom(); fillDistricts(); $("gOtherF").hidden = true; $("dOtherF").hidden = true; $("done").hidden = true; $("fields").hidden = false; $("rName").focus(); });
+$("again").addEventListener("click", () => { $("reg").reset(); showDenom(); fillDistricts(); $("gOtherF").hidden = true; $("dOtherF").hidden = true; $("campusF").hidden = true; $("done").hidden = true; $("fields").hidden = false; $("rName").focus(); });
 }
 </script>
 </body>
