@@ -237,7 +237,6 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.08;text-wrap:ba
           <label id="gOtherF" hidden>Name of your group district<input id="rGroupO" name="groupOther" placeholder="Type your group district"></label>
           <label>District (Deeper Life)<select id="rDistrict" name="district" disabled><option value="" selected disabled>Choose your group district first</option></select></label>
           <label id="dOtherF" hidden>Type your district / campus<input id="rDistrictO" name="districtOther" placeholder="e.g. FUPRE Effurun, or your district"></label>
-          <label id="rChurchF" hidden>Local assembly<input id="rChurch" name="church" placeholder="Your local Deeper Life church"></label>
         </div>
         <div class="mem" id="invField" hidden>
           <label>Branch / location (optional)<input id="rBranch" name="branch" placeholder="e.g. the area or city of your church"></label>
@@ -936,7 +935,7 @@ $("rDistrict").addEventListener("change", () => { $("dOtherF").hidden = $("rDist
 const showCampus = () => { $("campusF").hidden = !($("rCamp").value === "Campus Camp" || $("rGroup").value === "DLCF"); };
 $("rCamp").addEventListener("change", showCampus);
 $("rGroup").addEventListener("change", showCampus);
-const showDenom = () => { const d = $("rDenom").value; $("rChurchF").hidden = d !== DLBC; $("invField").hidden = !d || d === DLBC; $("otherField").hidden = d !== "Other churches"; };
+const showDenom = () => { const d = $("rDenom").value; $("invField").hidden = !d || d === DLBC; $("otherField").hidden = d !== "Other churches"; };
 $("rDenom").addEventListener("change", showDenom);
 $("reg").addEventListener("submit", async e => {
   e.preventDefault();
@@ -946,11 +945,10 @@ $("reg").addEventListener("submit", async e => {
   const grp = v("group") === NOTLISTED ? v("groupOther") : v("group"), dst = v("district") === NOTLISTED ? v("districtOther") : v("district");
   if (member && !grp) { (v("group") ? $("rGroupO") : $("rGroup")).focus(); $("rMsg").textContent = "Please choose your group district."; return; }
   if (member && !dst) { (v("district") ? $("rDistrictO") : $("rDistrict")).focus(); $("rMsg").textContent = "Please choose your district."; return; }
-  if (member && !v("church")) { $("rChurch").focus(); $("rMsg").textContent = "Please enter your local assembly."; return; }
   if (denom === "Other churches" && !v("other")) { $("rOther").focus(); $("rMsg").textContent = "Please type the name of your church."; return; }
   const cName = denom === "Other churches" ? v("other") : denom;
   const data = {name: v("name"), gender: v("gender"), age: v("age"), phone: v("phone"), address: v("address"), status: member ? "Member" : "Invitee",
-    church: member ? `${DLBC} — ${v("church")}` : cName + (v("branch") ? ` — ${v("branch")}` : ""),
+    church: member ? DLBC : cName + (v("branch") ? ` — ${v("branch")}` : ""),
     district: dst, group: grp,
     inviter: member ? "" : v("inviter"), camp: v("camp"), stay: v("stay"), people: v("people"),
     dept: $("campusF").hidden ? "" : v("dept"), level: $("campusF").hidden ? "" : v("level")};
@@ -966,7 +964,7 @@ $("reg").addEventListener("submit", async e => {
   btn.disabled = false; btn.textContent = "Register now";
   if (!saved) { location.href = wa; $("rMsg").innerHTML = `Opening WhatsApp… <a href="${wa}" target="_blank" rel="noopener">tap here if it didn't open</a>.`; return; }
   $("fields").hidden = true; $("done").hidden = false;
-  $("doneTxt").textContent = `Thank you, ${data.name.split(" ")[0]}. We look forward to seeing you at ${EVENT.venue}. God bless you.`;
+  $("doneTxt").textContent = `Welcome, ${data.name.split(" ")[0]}! Keep your eyes on Jesus, and God will bless you richly.`;
   $("waCopy").href = wa;
 });
 $("again").addEventListener("click", () => { $("reg").reset(); showDenom(); fillDistricts(); $("gOtherF").hidden = true; $("dOtherF").hidden = true; $("campusF").hidden = true; $("done").hidden = true; $("fields").hidden = false; $("rName").focus(); });
